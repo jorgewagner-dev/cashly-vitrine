@@ -28,6 +28,19 @@ O Cashly junta essas informações e calcula a previsão a partir do saldo de ho
 
 Também tem metas de gastos por categoria, contas fixas, recorrências, investimentos, relatórios e avisos de pendências.
 
+## Assistente de IA no WhatsApp
+
+Integrei o Cashly ao Muse, um assistente de IA, para cuidar das finanças por conversa, sem abrir o aplicativo. A integração é de uso pessoal.
+
+| O que ele faz | Como funciona |
+|---|---|
+| **Registra transações** | Recebe uma mensagem de texto ou um áudio, como "gastei 45 reais no mercado", identifica os dados e grava no banco |
+| **Envia resumos** | Consulta os lançamentos e responde com a situação das finanças |
+| **Avisa o que vence** | Verifica as faturas a pagar e as contas fixas e manda um lembrete |
+| **Faz backup** | Salva uma cópia dos dados toda semana |
+
+O Muse interpreta a mensagem e acessa o banco do Cashly pela API do Supabase. Por usar o mesmo banco, o que é registrado pelo WhatsApp também aparece no aplicativo.
+
 ## Decisões técnicas
 
 - **Regras de acesso no banco.** O Row Level Security do PostgreSQL restringe cada usuário aos próprios dados. A proteção não depende da tela.
@@ -43,6 +56,8 @@ flowchart LR
     U --> B[Supabase Auth]
     U --> C[(PostgreSQL<br>com RLS)]
     B -. identifica o usuário .-> C
+    W[WhatsApp<br>texto ou áudio] <--> M[Muse<br>assistente de IA]
+    M <-->|API do Supabase| C
 ```
 
 ## Tecnologias
@@ -52,6 +67,7 @@ flowchart LR
 | Interface | React 19, TypeScript, Tailwind CSS, shadcn/ui e Recharts |
 | Aplicação | TanStack Start, com Router e Query |
 | Dados e login | Supabase, com PostgreSQL e Auth |
+| Automação com IA | Muse, pelo WhatsApp |
 | Hospedagem | Cloudflare Workers |
 
 ---
